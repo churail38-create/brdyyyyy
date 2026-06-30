@@ -1,0 +1,383 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+    <title>Happy Birthday Ma'am ❤️</title>
+    <style>
+        /* ----- RESET & BASE ----- */
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background: #1a0b1f;
+            overflow-x: hidden;
+            scroll-behavior: smooth;
+        }
+
+        /* ----- SCREENS / SECTIONS ----- */
+        .screen {
+            min-height: 100vh;
+            width: 100%;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            padding: 30px 20px;
+            position: relative;
+            overflow: hidden;
+            text-align: center;
+        }
+
+        /* ----- SCREEN 1: ENTRY PAGE ----- */
+        #entry {
+            background: linear-gradient(145deg, #2d0a33, #1a0b1f);
+            color: #fff;
+        }
+
+        #entry .glow-text {
+            font-size: clamp(2.5rem, 10vw, 5rem);
+            font-weight: 900;
+            background: linear-gradient(135deg, #ffb3d9, #ff6b9d, #ff3b7b);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            text-shadow: 0 0 40px rgba(255, 107, 157, 0.4);
+            animation: pulseGlow 2s infinite alternate;
+            letter-spacing: 3px;
+        }
+
+        @keyframes pulseGlow {
+            0% { text-shadow: 0 0 20px rgba(255, 107, 157, 0.3); transform: scale(1); }
+            100% { text-shadow: 0 0 60px rgba(255, 107, 157, 0.8), 0 0 120px rgba(255, 59, 123, 0.4); transform: scale(1.03); }
+        }
+
+        #entry .sub-text {
+            font-size: clamp(1.2rem, 3vw, 2rem);
+            margin-top: 15px;
+            color: #f5c8e3;
+            letter-spacing: 5px;
+            font-weight: 300;
+        }
+
+        #entry .entry-emoji {
+            font-size: clamp(3.5rem, 10vw, 6rem);
+            margin: 25px 0 30px;
+            animation: float 3s ease-in-out infinite;
+        }
+
+        @keyframes float {
+            0%, 100% { transform: translateY(0); }
+            50% { transform: translateY(-18px); }
+        }
+
+        .btn {
+            padding: 16px 50px;
+            font-size: 1.2rem;
+            font-weight: 700;
+            border: none;
+            border-radius: 50px;
+            background: linear-gradient(135deg, #ff6b9d, #ff3b7b);
+            color: #fff;
+            cursor: pointer;
+            box-shadow: 0 8px 30px rgba(255, 59, 123, 0.5);
+            transition: all 0.3s ease;
+            letter-spacing: 2px;
+            margin-top: 10px;
+            text-decoration: none;
+        }
+
+        .btn:hover {
+            transform: scale(1.07);
+            box-shadow: 0 12px 40px rgba(255, 59, 123, 0.8);
+        }
+
+        /* Floating hearts background */
+        .floating-hearts {
+            position: absolute;
+            width: 100%;
+            height: 100%;
+            top: 0;
+            left: 0;
+            pointer-events: none;
+            overflow: hidden;
+            z-index: 0;
+        }
+
+        .heart-float {
+            position: absolute;
+            font-size: 1.8rem;
+            animation: rise linear infinite;
+            opacity: 0.5;
+        }
+
+        @keyframes rise {
+            0% { transform: translateY(100vh) rotate(0deg); opacity: 0.3; }
+            100% { transform: translateY(-10vh) rotate(720deg); opacity: 0; }
+        }
+
+        #entry *:not(.floating-hearts) { position: relative; z-index: 1; }
+
+        /* ----- SCREEN 2,3,4: CARD STYLES ----- */
+        .card-screen {
+            background: linear-gradient(145deg, #1f0a26, #2d0a33);
+            color: #fff;
+            min-height: 100vh;
+            padding: 40px 20px;
+        }
+
+        .card {
+            background: rgba(255, 255, 255, 0.06);
+            backdrop-filter: blur(18px);
+            -webkit-backdrop-filter: blur(18px);
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            border-radius: 40px;
+            padding: 40px 30px;
+            max-width: 750px;
+            width: 100%;
+            box-shadow: 0 25px 60px rgba(0, 0, 0, 0.6), inset 0 1px 0 rgba(255,255,255,0.08);
+            transition: all 0.3s ease;
+            margin: 0 auto;
+        }
+
+        .card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 35px 80px rgba(255, 59, 123, 0.2);
+        }
+
+        .card-title {
+            font-size: clamp(1.8rem, 5vw, 3.2rem);
+            font-weight: 800;
+            background: linear-gradient(135deg, #ffb3d9, #ff6b9d);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            margin-bottom: 15px;
+        }
+
+        .card-emoji-big {
+            font-size: clamp(3rem, 8vw, 5rem);
+            display: block;
+            margin: 10px 0 20px;
+        }
+
+        .card-text {
+            font-size: clamp(1rem, 2.2vw, 1.4rem);
+            line-height: 1.9;
+            color: #f0dceb;
+            padding: 0 5px;
+        }
+
+        .card-text .highlight {
+            color: #ff8eb5;
+            font-weight: 600;
+        }
+
+        .card-emoji-line {
+            font-size: clamp(1.8rem, 4vw, 3rem);
+            letter-spacing: 6px;
+            margin: 18px 0 8px;
+        }
+
+        .signature {
+            margin-top: 25px;
+            font-size: 1.1rem;
+            color: #d4a0c4;
+            font-style: italic;
+            border-top: 1px solid rgba(255,255,255,0.08);
+            padding-top: 20px;
+        }
+
+        .signature strong {
+            color: #ff8eb5;
+            font-style: normal;
+        }
+
+        .btn-next {
+            padding: 14px 40px;
+            font-size: 1rem;
+            font-weight: 700;
+            border: none;
+            border-radius: 50px;
+            background: linear-gradient(135deg, #a855f7, #7c3aed);
+            color: #fff;
+            cursor: pointer;
+            box-shadow: 0 6px 25px rgba(124, 58, 237, 0.5);
+            transition: all 0.3s ease;
+            letter-spacing: 1px;
+            margin-top: 30px;
+            text-decoration: none;
+            display: inline-block;
+        }
+
+        .btn-next:hover {
+            transform: scale(1.06);
+            box-shadow: 0 10px 35px rgba(124, 58, 237, 0.7);
+        }
+
+        /* Sparkle decoration */
+        .sparkle {
+            position: absolute;
+            font-size: 2rem;
+            animation: twinkle 2s infinite alternate;
+            pointer-events: none;
+        }
+
+        @keyframes twinkle {
+            0% { opacity: 0.2; transform: scale(0.8); }
+            100% { opacity: 1; transform: scale(1.3); }
+        }
+
+        /* ----- RESPONSIVE ----- */
+        @media (max-width: 480px) {
+            .card { padding: 28px 18px; }
+            .btn, .btn-next { padding: 12px 30px; font-size: 0.95rem; }
+        }
+    </style>
+</head>
+<body>
+
+    <!-- ============================================ -->
+    <!-- SCREEN 1: ENTRY PAGE                          -->
+    <!-- ============================================ -->
+    <section class="screen" id="entry">
+        <!-- Floating hearts background -->
+        <div class="floating-hearts" id="heartsContainer"></div>
+
+        <div class="entry-emoji">🎂🌸💖</div>
+        <h1 class="glow-text">Happy Birthday<br/>Ma'am!</h1>
+        <p class="sub-text">✨ Celebrating You Today & Always ✨</p>
+        <div style="font-size: 2.5rem; margin: 10px 0 20px;">🎉🌹🎈</div>
+        <a href="#card1" class="btn">Open Your Surprise ❤️</a>
+        <p style="margin-top: 25px; color: #b08aa8; font-size: 0.95rem; letter-spacing: 2px;">
+            💫 A little love from your forever student 💫
+        </p>
+    </section>
+
+    <!-- ============================================ -->
+    <!-- SCREEN 2: CARD 1                             -->
+    <!-- ============================================ -->
+    <section class="screen card-screen" id="card1">
+        <div class="card">
+            <span class="card-emoji-big">📖🌹✨</span>
+            <h2 class="card-title">To My Favorite Teacher ❤️</h2>
+            <div class="card-emoji-line">🌸💫🥰💗</div>
+            <p class="card-text">
+                Happy Birthday, Ma'am! 🥳🎂🎈<br/><br/>
+                You are not just a teacher — you are a <span class="highlight">guiding star</span> ⭐,
+                a <span class="highlight">blessing</span> 🙏, and a <span class="highlight">ray of light</span> ☀️
+                in so many lives, including mine. 💖<br/><br/>
+                Every lesson you taught went far beyond textbooks — you taught us
+                <span class="highlight">kindness</span> 🤲, <span class="highlight">courage</span> 🦋,
+                and how to <span class="highlight">dream fearlessly</span> 🌈. 💫
+            </p>
+            <div class="card-emoji-line">🌺💐🌷🌹</div>
+            <p class="card-text" style="font-size: 1.1rem;">
+                Thank you for being <span class="highlight">YOU</span> — rare, beautiful, and unforgettable. 💎🕊️
+            </p>
+            <a href="#card2" class="btn-next">Next ➜</a>
+        </div>
+    </section>
+
+    <!-- ============================================ -->
+    <!-- SCREEN 3: CARD 2                             -->
+    <!-- ============================================ -->
+    <section class="screen card-screen" id="card2">
+        <div class="card">
+            <span class="card-emoji-big">💐🌟🎀</span>
+            <h2 class="card-title">You Are So Loved 💗</h2>
+            <div class="card-emoji-line">🥺🤲💞🫂</div>
+            <p class="card-text">
+                Maam g, you have a heart that <span class="highlight">sees</span> 👀,
+                hands that <span class="highlight">heal</span> 🩹, and a soul that <span class="highlight">inspires</span> ✨.<br/><br/>
+                You notice the quiet ones 🤫, you lift the struggling ones 💪,
+                and you celebrate every victory — big or small — like it's the greatest achievement. 🏆🥳<br/><br/>
+                <span class="highlight">You care</span> — truly, deeply, unconditionally. ❤️‍🔥
+                And that kind of love? It <span class="highlight">lasts forever</span>. ♾️💖
+            </p>
+            <div class="card-emoji-line">🌧️➡️☀️🌈💫</div>
+            <p class="card-text">
+                Even on your toughest days, you show up with a smile 😊 and give us your very best.
+                Today, we pray that the <span class="highlight">universe pours back</span> into you
+                ten times over — all the love, peace, and joy you deserve. 🎁🙏✨ 
+            </p>
+            <a href="#card3" class="btn-next">Next ➜</a>
+        </div>
+    </section>
+
+    <!-- ============================================ -->
+    <!-- SCREEN 4: CARD 3 – WISH CARD                 -->
+    <!-- ============================================ -->
+    <section class="screen card-screen" id="card3">
+        <div class="card">
+            <span class="card-emoji-big">🎂🎉🥳💖</span>
+            <h2 class="card-title">My Heartfelt Wish for You 🌹</h2>
+            <div class="card-emoji-line">🕊️💫🌸✨💗</div>
+            <p class="card-text">
+                Dear Ma'am, on your special day, I wish you... 🌠<br/><br/>
+                🌸 <span class="highlight">Boundless joy</span> that fills every corner of your heart 💖<br/>
+                🌸 <span class="highlight">Peace</span> that stays with you through every storm 🕊️<br/>
+                🌸 <span class="highlight">Laughter</span> that echoes and heals 😂🎵<br/>
+                🌸 <span class="highlight">Love</span> that surrounds you from all sides 💞🤗<br/>
+                🌸 <span class="highlight">Blessings</span> that multiply with every sunrise 🌅🙏<br/>
+                🌸 And the <span class="highlight">happiness</span> you've given others — returned to you a thousand times. 🔄💎
+            </p>
+            <div class="card-emoji-line">🌺🌷🌹🌸💐</div>
+            <p class="card-text" style="font-size: 1.2rem; font-weight: 500;">
+                You are <span class="highlight">deeply loved</span> 🥰,<br/>
+                <span class="highlight">immensely respected</span> 🙌,<br/>
+                and <span class="highlight">forever remembered</span> 📖💕.
+            </p>
+            <div class="card-emoji-line">🌟👑💎🕊️✨</div>
+            <div class="signature">
+                With all my heart for T.khola Mir Mine favourite teacher, <strong>Your forever grateful student</strong> 💌<br/>
+                <span style="font-size: 2rem; display: block; margin-top: 8px;">🌸💕🎀🤍</span>
+            </div>
+            <a href="#entry" class="btn-next" style="background: linear-gradient(135deg, #ff6b9d, #ff3b7b); box-shadow: 0 6px 25px rgba(255,59,123,0.5);">
+                🔄 Start Again
+            </a>
+        </div>
+    </section>
+
+    <!-- ============================================ -->
+    <!-- JAVASCRIPT                                   -->
+    <!-- ============================================ -->
+    <script>
+        // ----- Generate Floating Hearts on Entry Screen -----
+        const heartsContainer = document.getElementById('heartsContainer');
+        const heartSymbols = ['❤️', '💖', '💗', '💕', '💝', '🌸', '🌹', '✨', '🌟', '🎀'];
+
+        for (let i = 0; i < 35; i++) {
+            const heart = document.createElement('span');
+            heart.classList.add('heart-float');
+            heart.textContent = heartSymbols[Math.floor(Math.random() * heartSymbols.length)];
+            heart.style.left = Math.random() * 100 + '%';
+            heart.style.fontSize = (Math.random() * 2 + 1.2) + 'rem';
+            heart.style.animationDuration = (Math.random() * 12 + 10) + 's';
+            heart.style.animationDelay = (Math.random() * 15) + 's';
+            heartsContainer.appendChild(heart);
+        }
+
+        // ----- Smooth scroll for nav links -----
+        document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+            anchor.addEventListener('click', function(e) {
+                e.preventDefault();
+                const target = document.querySelector(this.getAttribute('href'));
+                if (target) {
+                    target.scrollIntoView({ behavior: 'smooth', block: 'start' });
+                }
+            });
+        });
+
+        // ----- Sparkle effect on card hover (optional fun) -----
+        document.querySelectorAll('.card').forEach(card => {
+            card.addEventListener('mouseenter', function() {
+                this.style.transition = 'transform 0.4s ease, box-shadow 0.4s ease';
+            });
+        });
+    </script>
+
+</body>
+</html>
